@@ -9,7 +9,7 @@ import (
 )
 
 func main() {
-	file, err := os.Open("example.txt")
+	file, err := os.Open("input.txt")
 	if err != nil {
 		panic(err)
 	}
@@ -41,6 +41,7 @@ func main() {
 		numbers[curr]++
 	}
 
+	// part 1
 	result := 0
 	for range 3 {
 		freq_value := numbers[0]
@@ -52,6 +53,34 @@ func main() {
 			}
 			freq_value = numbers[i]
 			freq_index = i
+		}
+		if result == 0 {
+			result = freq_index
+		} else {
+			result *= freq_index
+		}
+		fmt.Printf("numbers[%d] = %d\n", freq_index, freq_value)
+		numbers[freq_index] = 0
+	}
+
+	fmt.Printf("Result: %d\n", result)
+
+	// Part 2
+	fmt.Println("Part 2:")
+	result = 0
+	for range 3 {
+		freq_value := -1
+		freq_index := -1
+
+		for i := 0; i < len(numbers); i++ {
+			if numbers[i] == 0 {
+				continue
+			}
+
+			if freq_value == -1 || numbers[i] < freq_value {
+				freq_value = numbers[i]
+				freq_index = i
+			}
 		}
 		if result == 0 {
 			result = freq_index
